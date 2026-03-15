@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: strategy-backtester-backend
+    runtime: python
+    plan: free
+    region: oregon
+    rootDir: .
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "uvicorn main:app --host 0.0.0.0 --port $PORT"
+    envVars:
+      - key: FRONTEND_ORIGINS
+        value: "*"
